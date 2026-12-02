@@ -1,39 +1,37 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
 echo ============================================
-echo  RestoHub Partner Dashboard - сборка
+echo  RestoHub Partner Dashboard - build
 echo ============================================
 echo.
 
 where cargo >nul 2>nul
 if errorlevel 1 (
-  echo ОШИБКА: компилятор Rust / cargo не найден в PATH.
+  echo ERROR: Rust cargo not found in PATH.
   echo.
-  echo Что сделать:
-  echo  1. Скачайте и запустите https://win.rustup.rs ^(rustup-init.exe^)
-  echo     На все вопросы просто нажимайте Enter.
-  echo  2. Когда установка закончится - ЗАКРОЙТЕ все окна cmd и
-  echo     запустите этот файл ещё раз.
+  echo What to do:
+  echo  1. Download and run https://win.rustup.rs (rustup-init.exe)
+  echo     Press Enter on every question.
+  echo  2. When it finishes, CLOSE this window and run this file
+  echo     again (PATH updates only in new windows).
   echo.
-  echo Если Rust уже установлен только что - просто перезапустите
-  echo этот батник из нового окна ^(PATH обновляется только в новых окнах^).
+  echo If Rust was just installed - just re-run this .bat file.
   echo.
   pause
   exit /b 1
 )
 
-echo Найден:
+echo Found:
 cargo --version
 echo.
-echo Идёт сборка (первый раз 3-10 минут, идут загрузки из интернета)...
+echo Building (first time takes 3-10 minutes, downloads from internet)...
 echo.
 cargo build --release
 if errorlevel 1 (
   echo.
-  echo СБОРКА ЗАВЕРШИЛАСЬ С ОШИБКОЙ - текст ошибки выше.
-  echo Чаще всего помогает установка Visual Studio Build Tools C++
-  echo ^(компонент "Desktop development with C++"^).
+  echo BUILD FAILED - see errors above.
+  echo Most common fix: install Visual Studio Build Tools with
+  echo component "Desktop development with C++", then re-run.
   echo.
   pause
   exit /b 1
@@ -41,13 +39,12 @@ if errorlevel 1 (
 
 echo.
 echo ============================================
-echo  ГОТОВО! Файл: target\release\resto-hub.exe
-echo  Открываю папку с готовым файлом...
+echo  DONE! File: target\release\resto-hub.exe
 echo ============================================
 start "" explorer "%~dp0target\release"
 echo.
-echo Запустите resto-hub.exe двойным кликом и откройте
-echo в браузере: http://localhost:8090
-echo Логин: admin  пароль: admin123
+echo Run resto-hub.exe (double click), then open in browser:
+echo http://localhost:8090
+echo Login: admin  Password: admin123
 echo.
 pause
